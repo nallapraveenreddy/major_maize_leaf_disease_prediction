@@ -20,5 +20,5 @@ RUN mkdir -p static/uploads && chmod -R 777 static/uploads
 # Expose port 7860 (Hugging Face default port)
 EXPOSE 7860
 
-# Run using gunicorn on port 7860
-CMD ["gunicorn", "-b", "0.0.0.0:7860", "app:app"]
+# Run using gunicorn on PORT (Render) or 7860 (Hugging Face default)
+CMD ["sh", "-c", "exec gunicorn -b 0.0.0.0:${PORT:-7860} app:app"]

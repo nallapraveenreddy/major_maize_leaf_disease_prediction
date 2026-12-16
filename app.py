@@ -18,6 +18,7 @@ app.secret_key = 'your_secret_key'  # Needed for session usage
 
 model = load_model('models/leaf_disease_model.h5')
 UPLOAD_FOLDER = 'static/uploads'
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # Class labels
@@ -114,7 +115,9 @@ def download_pdf():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(host='0.0.0.0', port=port, debug=debug)
 
 # from flask import Flask, render_template, request
 
